@@ -1,38 +1,78 @@
-.App {
-  text-align: center;
+/* Custom styles for Airbnb clone */
+.property-card {
+  transition: transform 0.2s ease-in-out;
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.property-card:hover {
+  transform: translateY(-2px);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* Ensure images maintain aspect ratio */
+.property-image {
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 16px;
+  height: 176px; /* 44 * 4 = 176px for square ratio on mobile */
+}
+
+/* Custom button hover effects */
+.btn-primary {
+  @apply bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-600 transition-colors;
+}
+
+/* Navigation tab styles */
+.nav-tab {
+  transition: all 0.2s ease-in-out;
+  padding: 8px 0;
+}
+
+.nav-tab:hover {
+  color: #374151;
+}
+
+/* Search bar styles */
+.search-label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.search-placeholder {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 640px) {
+  .search-bar {
+    @apply hidden;
+  }
+  
+  .mobile-search {
+    @apply block;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Scrollbar hiding for horizontal scroll */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-.App-link {
-  color: #61dafb;
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Card container improvements */
+.property-section {
+  padding: 32px 0;
+}
+
+/* Airbnb logo styling */
+.airbnb-logo {
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
